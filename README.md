@@ -6,7 +6,7 @@
 
 ## O que é
 
-**backuplab**: backup local com ciclo completo — incremental por hash SHA-256, compressão (zip/lzma), política de retenção GFS, restauração e conferência byte a byte. CLI em Python puro (zero dependências de execução) e também um laboratório educacional de backup.
+**backuplab**: backup local com ciclo completo, incremental por hash SHA-256, compressão (zip/lzma), política de retenção GFS, restauração e conferência byte a byte. CLI em Python puro (zero dependências de execução) e também um laboratório educacional de backup.
 
 ## Status
 
@@ -38,13 +38,13 @@ flowchart LR
 
 ## Stack
 
-- Python ≥ 3.10 — **dependência de execução: zero** (zipfile, lzma, hashlib e shutil são stdlib)
+- Python ≥ 3.10, **dependência de execução: zero** (zipfile, lzma, hashlib e shutil são stdlib)
 - pytest ≥ 7.4 (dev, opcional)
 - GitHub Actions (`ci.yml`) roda os testes no CI
 
 ## Estrutura do repositório
 
-```
+```text
 lab-backup-recuperacao/
 ├── pyproject.toml · requirements.txt · LICENSE
 ├── src/backuplab/
@@ -87,7 +87,7 @@ python -m backuplab executar --origem meus-dados --destino backups/
 
 Saída real de um `executar` (verificada pelo agente):
 
-```
+```text
 arquivos na origem: 1
 novos: 1  modificados: 0
 copiados: 1  taxa: 1933.33%
@@ -104,16 +104,16 @@ python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **Zero dependências de execução**: roda em qualquer Python 3.10+; em troca, sem nuvem, criptografia ou agendador.
-- **SHA-256 por arquivo**: incremental exato e verificação byte a byte; em troca, relê tudo a cada ciclo (mais lento que `mtime`).
-- **Dupla tentativa de compressão**: o menor arquivo vence; lzma comprime mais, mas custa CPU.
+- Zero dependências de execução: roda em qualquer Python 3.10+; em troca, sem nuvem, criptografia ou agendador.
+- SHA-256 por arquivo: incremental exato e verificação byte a byte; em troca, relê tudo a cada ciclo (mais lento que `mtime`).
+- Dupla tentativa de compressão: o menor arquivo vence; lzma comprime mais, mas custa CPU.
 - **GFS próprio** (janela de retenção): transparente e testável; em troca, sem integração com serviços de armazenamento.
 
 ## Limitações conhecidas e roadmap
 
 - Backup é local: sem upload para S3/B2 e sem criptografia.
 - A expiração GFS é uma função da biblioteca; agendar (cron/Task Scheduler) fica fora do CLI.
-- Sem snapshot de volume — só arquivos regulares da origem.
+- Sem snapshot de volume, só arquivos regulares da origem.
 
 ## Processo de desenvolvimento
 
@@ -121,6 +121,6 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Autor**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
